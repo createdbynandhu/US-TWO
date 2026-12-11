@@ -1,0 +1,12 @@
+import {prefs} from './preferences.js';
+// Original synthesized ambient score, no external tracks or licensing dependencies.
+// Edit the chord progression, tempo or sound presets independently of gameplay.
+const chords=[[48,55,60,64,67],[45,52,57,60,64],[41,48,53,57,60],[43,50,55,59,62]];
+const beat=.72;
+let ctx,musicBus,effectBus,timer,next=0,step=0,unlocked=false;
+const hz=n=>440*2**((n-69)/12);
+function init(){if(ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();musicBus=ctx.createGain();effectBus=ctx.createGain();musicBus.gain.value=0;effectBus.gain.value=.12;musicBus.connect(ctx.destination);effectBus.connect(ctx.destination);}
+function note(bus,midi,when,duration,level,type='sine',attack=.08){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=hz(midi);g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(level,when+attack);g.gain.exponentialRampToValueAtTime(.0001,when+duration);o.connect(g);g.connect(bus);o.start(when);o.stop(when+duration+.02);o.onended=()=>{o.disconnect();g.disconnect();};}
+function tick(){if(!ctx||ctx.state!=='running'||!prefs.music||document.hidden)return;if(next<ctx.currentTime)next=ctx.currentTime+.05;while(next<ctx.currentTime+.18){const chord=chords[Math.floor(step/8)%chords.length],pos=step%8;if(pos===0)chord.slice(0,3).forEach(n=>note(musicBus,n,next,beat*7.8,.045,'sine',.8));const order=[2,4,3,4,2,3,4,3];note(musicBus,chord[order[pos]]+12,next,beat*1.8,.10,'sine',.035);step++;next+=beat;}}
+function sync(){if(!unlocked||!ctx)return;const on=prefs.music&&!document.hidden;musicBus.gain.setTargetAtTime(on?prefs.volume*.55:0,ctx.currentTime,.12);effectBus.gain.setTargetAtTime(prefs.effects?.12:0,ctx.currentTime,.025);if(on&&ctx.state==='running'&&!timer){next=ctx.currentTime+.05;timer=setInterval(tick,100);tick();}else if((!on||ctx.state!=='running')&&timer){clearInterval(timer);timer=null;}}
+export const audioEngine={async unlock(){try{if(!prefs.music&&!prefs.effects)return;init();if(!ctx)return;if(ctx.state!=='running')await ctx.resume();unlocked=true;sync();}catch{}},sync,effect(kind='tap'){if(!prefs.effects||document.hidden)return;try{if(!ctx||ctx.state!=='running')return;const t=ctx.currentTime+.01,seq=kind==='reveal'?[72,76,79]:kind==='start'?[60,67,72]:[72];seq.forEach((n,i)=>note(effectBus,n,t+i*.075,.20,.25,'triangle',.012));}catch{}}};
