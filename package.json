@@ -1,6 +1,6 @@
 {
   "name": "us-two",
-  "version": "2.2.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -9,6 +9,6 @@
   "scripts": {
     "start": "node server/index.js",
     "test": "node --test",
-    "build": "node --check server/index.js && node --check server/lobby.js && node --check server/content.js && node --check public/app.js && node --check public/audio.js && node --check public/preferences.js && node --check public/game-catalog.js"
+    "build": "node --check server/index.js && node --check server/lobby.js && node --check server/content.js && node --check public/app.js && node --check public/audio.js && node --check public/preferences.js && node --check public/game-catalog.js && node --check server/chat.js && node --check public/crypto.js && node --check public/chat-ui.js"
   }
 }

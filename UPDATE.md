@@ -1,21 +1,5 @@
-# US TWO — V2.2 final update
+# US TWO — V3.0 update
 
-This release is based on V2.0, not the V2.1 rename. US TWO is the only product name. Existing gameplay, device preferences, audio and dark mode are unchanged. The Node package and new-deployment Blueprint use the name `us-two`.
+Replace the existing repository contents with the extracted ZIP contents; preserve folder paths. For Windows, GitHub Desktop is the safest way to preserve directories: clone your existing repository, copy the extracted contents over the clone, commit, push. Alternatively drag the complete folder contents into GitHub's upload area, not the ZIP. Preserve existing deployment settings and the service URL. Do not create a new Render service (your account has reached its service limit). Use Manual Deploy > Deploy latest commit if needed. No additional database or paid hosting required for initial testing.
 
-## Existing GitHub and Render service
-
-1. Extract the complete project ZIP. Do not upload the ZIP itself.
-2. Copy the extracted contents into your existing cloned GitHub repository, preserving `public/`, `server/`, `test/` and the root files. Replace matching files. For browser uploads, drag the folders and files into GitHub together; GitHub Desktop is an alternative.
-3. Commit and push to the existing branch (normally `main`).
-4. On the existing Render Web Service, use Manual Deploy > Deploy latest commit if auto-deploy is disabled.
-5. Refresh the website on both phones and create a new room.
-
-Keep the existing Render service and URL. If the existing service is managed by a Render Blueprint, retain its existing resource name in your own `render.yaml` before syncing; the supplied configuration is intended for new deployments.
-
-Build command: `npm ci && npm run build`
-
-Start command: `npm start`
-
-Root directory: leave empty if package.json is at repository root.
-
-Existing rooms are in server memory and are cleared when the service restarts. Device preferences keep their existing storage keys. Background audio starts after a browser interaction. Android and iOS native apps are not included.
+Build: `npm ci && npm run build` · Start: `npm start` · Runtime Node 22 · Root directory blank when package.json is at repo root. Refresh both devices; old rooms reset on redeploy. New rooms use fresh codes. Previous device theme/audio settings are retained. Open Chat and compare security fingerprints before using encrypted content. Both players can chat in any language; game UI and decks English only. No native apps built.
